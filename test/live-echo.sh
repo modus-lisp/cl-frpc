@@ -4,7 +4,7 @@
 # Downloads the frp release (if not cached), starts frps with a token, then runs
 # test/live-echo.lisp which exposes an echo handler via :frp and connects through the
 # public port to verify a byte round-trip through the tunnel.  Needs: network (first run),
-# sbcl + Quicklisp, and cl-frpc on the ASDF path.
+# $LISP (default sbcl) + Quicklisp, and cl-frpc on the ASDF path.
 set -u
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 work="${TMPDIR:-/tmp}/cl-frpc-live"
@@ -33,7 +33,7 @@ sleep 2
 echo "== running tunnel echo through cl-frpc =="
 : "${CL_SOURCE_REGISTRY:=(:source-registry (:tree \"$here/../..\") :inherit-configuration)}"
 export CL_SOURCE_REGISTRY
-sbcl --dynamic-space-size 2048 --non-interactive --load "$here/live-echo.lisp" 2>&1 | grep -aE '@@|\[cl-frpc\]'
+"${LISP:-sbcl}" --dynamic-space-size 2048 --non-interactive --load "$here/live-echo.lisp" 2>&1 | grep -aE '@@|\[cl-frpc\]'
 rc=${PIPESTATUS[0]}
 pkill -x frps 2>/dev/null
 echo "== frps saw =="; grep -aoE 'new proxy .* success|get a user connection' "$work/frps.log" | tail -2

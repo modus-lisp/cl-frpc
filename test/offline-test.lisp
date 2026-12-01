@@ -82,4 +82,6 @@
   (format t "~&== cl-frpc offline gate ==~%")
   (test-framing) (test-auth) (test-aes-cfb) (test-registration)
   (format t "~a~%" (if *ok* "ALL OK" "FAILURES ABOVE"))
-  *ok*)
+  ;; An error, not NIL: test-op ignores what PERFORM returns, so a NIL here passed the suite.
+  (unless *ok* (error "cl-frpc offline gate: failures above"))
+  t)

@@ -26,4 +26,5 @@
 (defsystem "cl-frpc/test"
   :depends-on ("cl-frpc")
   :components ((:module "test" :components ((:file "offline-test"))))
+  ;; RUN signals an error on a failure: test-op ignores what PERFORM returns.
   :perform (test-op (o c) (uiop:symbol-call :cl-frpc.test :run)))
