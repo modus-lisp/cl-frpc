@@ -1,5 +1,5 @@
 (require :asdf)
-(handler-bind ((warning #'muffle-warning)) (ql:quickload "cl-frpc" :silent t))
+(handler-bind ((warning #'muffle-warning)) (require "cl-frpc"))
 (defun echo (stream peer) (declare (ignore peer))
   (handler-case (loop for b = (read-byte stream nil :eof) until (eq b :eof)
                       do (write-byte b stream) (force-output stream))
